@@ -648,8 +648,22 @@ function clearFailed(){
   }
 }
 
+function shuffleOptions(){
+  for(var i=0;i<quiz.length;i++){
+    var q=quiz[i];
+    var correctText=q.opts[q.correct];
+    var indices=[0,1,2,3];
+    for(var j=indices.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=indices[j];indices[j]=indices[k];indices[k]=t}
+    var newOpts=[];
+    for(var j=0;j<indices.length;j++){newOpts.push(q.opts[indices[j]])}
+    q.opts=newOpts;
+    for(var j=0;j<newOpts.length;j++){if(newOpts[j]===correctText){q.correct=j;break}}
+  }
+}
+
 function beginQuiz(){
   currentIdx=0;answers={};score=0;errors=0;
+  shuffleOptions();
   document.getElementById('q-total').textContent=quiz.length;
   document.getElementById('q-score').textContent='0';
   document.getElementById('q-errors').textContent='0';
